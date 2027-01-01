@@ -13,12 +13,12 @@ import { useSeen } from '@/lib/useSeen'
 
 /** Our own apps are translated: a sponsor's words are the sponsor's. */
 const OWN_APP_COPY: Record<string, { headline: TKey; body: TKey; cta: TKey }> = {
-  app-one: {
+  'app-one': {
     headline: 'offerAppOneHeadline',
     body: 'offerAppOneBody',
     cta: 'offerAppOneCta',
   },
-  app-two: {
+  'app-two': {
     headline: 'offerAppTwoHeadline',
     body: 'offerAppTwoBody',
     cta: 'offerAppTwoCta',
