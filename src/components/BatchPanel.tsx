@@ -16,7 +16,6 @@ import { d, useDeepWords } from '@/lib/i18nDeep'
 import { useT } from '@/lib/i18nStore'
 import { useCallback, useEffect, useMemo, useRef, useState, useSyncExternalStore } from 'react'
 import { flushSync } from 'react-dom'
-import { ProNudge } from '@/components/ProNudge'
 import { Surface } from '@/components/Surface'
 import {
   MAX_BATCH_URLS,
@@ -1178,18 +1177,6 @@ export function BatchPanel() {
             </button>
           </div>
         </div>
-      )}
-
-      {/* After the question about the files, never above it: did they arrive
-          comes before asking for anything. */}
-      {!canRun && !isRunning && newUrls.length === 0 && (
-        <ProNudge
-          id='free-run-used'
-          tone='attached'
-          dismissible={false}
-          action={t('seeHow')}
-          lede={d('Today’s free run is used. The next one is ready tomorrow, and supporters run the queue any time.')}
-        />
       )}
 
       {items.length > 0 && (

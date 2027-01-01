@@ -46,7 +46,6 @@ import {
 } from '@/components/icons'
 import { InstallPrompt } from '@/components/InstallPrompt'
 import { PastDueBanner } from '@/components/PastDueBanner'
-import { PromoSlot } from '@/components/PromoSlot'
 import { ProNudge } from '@/components/ProNudge'
 import { MAX_BATCH_URLS, parseBatchInput, pastTheCap } from '@/lib/batchQueue'
 import {
@@ -3304,21 +3303,6 @@ export function DownloaderApp() {
           }
         />
       )}
-      {pastedLinks > 1 && !canRunQueue && (
-        <ProNudge
-          id='paste-run-used'
-          tone='attached'
-          action={t('seeHow')}
-          lede={
-            <>
-              <strong className='font-semibold text-white'>
-                {t('pastedLinks', { n: pastedLinks })}
-              </strong>{' '}
-              {t('pastedLinksHint')}
-            </>
-          }
-        />
-      )}
 
       {/* The one line under the bar does double duty while a link is being
           dragged, rather than a drop overlay covering the card. The bar's own
@@ -4551,55 +4535,9 @@ export function DownloaderApp() {
                 </div>
               )}
 
-              {/* Every tenth link of the day, on the result it belongs to: under the
-                  buttons, where it is seen, and above none of them. */}
-              {state.videoMetadata && !state.loading && thanks > 0 && (
-                <ProNudge
-                  id='tenth-link'
-                  tone='row'
-                  action={t('proHeroLink')}
-                  lede={d('{count} links today, all free. If this site helps you, supporting it pays for the servers.', { count: thanks })}
-                />
-              )}
             </Surface>
           )}
         </div>
-
-      {/* Sponsor card — only after a result exists, never while resolving,
-          and always below the download controls. It stays through a download:
-          unmounting it on start and back on finish moved the page twice. */}
-      {state.videoMetadata && !state.loading && (
-        <PromoSlot placement='post-result' platform={state.videoMetadata.platform} />
-      )}
-
-      {/* Under the result and under our apps' cards, never above either:
-          above the result it pushed the download buttons below the fold on a
-          phone, and the apps' cards come first by the owner's call. Only
-          after a resolve, and only when its turn comes (attachedNudgeDue) — the ask is a plus, so it
-          must read as a footnote and not a drumbeat. This is the single
-          point in the flow where the visitor has what they came for and is
-          not waiting on anything. Keyed to the result, not the message, so a
-          save doesn't unmount it and move everything under it. */}
-      {state.videoMetadata && !state.loading && thanks === 0 && attachedNudgeDue(resolvesToday) && (
-        <div className='mt-4'>
-          <ProNudge
-            id={attachedNudge}
-            tone='attached'
-            action={t('seeHow')}
-            href={attachedNudge === 'free-run' ? '#batch' : undefined}
-            lede={
-              <>
-                {attachedNudge === 'free-run' &&
-                  d('{count} links today, one at a time. Paste up to {max} together instead, free once a day.', { count: resolvesToday, max: MAX_BATCH_URLS })}
-                {attachedNudge === 'links-today' &&
-                  d('{count} links today, one at a time. Supporters paste up to {max} at once, and each video saves itself.', { count: resolvesToday, max: MAX_BATCH_URLS })}
-                {attachedNudge === 'auto-save' &&
-                  d('Downloads here stay free. Supporters skip the second tap: a link saves itself as soon as it resolves.')}
-              </>
-            }
-          />
-        </div>
-      )}
 
 
       {lightboxIndex !== null && state.videoMetadata?.images && (
