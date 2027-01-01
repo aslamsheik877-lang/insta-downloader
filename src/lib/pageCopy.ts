@@ -71,7 +71,7 @@ export const pageCopy = {
       },
       {
         title: 'Paste & download',
-        sub: 'We resolve the media in seconds — right in your browser.',
+        sub: 'We resolve the media in seconds and stream it to your device.',
       },
       {
         title: 'Save it',
@@ -84,7 +84,7 @@ export const pageCopy = {
     seoTitle: 'Free video downloader for all your social media',
     seoParagraphs: [
       'Save any public TikTok, Twitter/X, Instagram, Facebook, or YouTube post in a couple of clicks. Paste the link, preview the content, and download the full-quality video, the original MP3 soundtrack, or every image from a photo carousel.',
-      'Everything happens in your browser — no app, no sign-up, and no limit on how much you save. Only publicly visible posts are reachable, and you are responsible for having the rights to whatever you download.',
+      'No app, no sign-up, and no limit on how much you save — paste a link and the file streams straight to your device. Only publicly visible posts are reachable, and you are responsible for having the rights to whatever you download.',
     ],
     formatsEyebrow: 'Supported link formats',
     faqTitle: 'Frequently asked questions',

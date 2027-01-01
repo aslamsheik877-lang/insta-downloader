@@ -17,9 +17,9 @@ export const siteConfig = {
     'InstaDownloader — Free HD video downloader for TikTok, Instagram, Facebook, YouTube. No login required.',
   locale: 'en_US',
   foundingYear: 2025,
-  supportEmail: 'asalmsheikh026@gmail.com',
+  supportEmail: 'aslamsheik026@gmail.com',
   author: {
-    name: 'Asalm Sheikh',
+    name: 'Aslam Sheikh',
     url: 'https://github.com/asalmsheikh026',
     twitter: '',
     jobTitle: 'Web Developer',

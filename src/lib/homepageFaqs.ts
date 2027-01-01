@@ -61,7 +61,7 @@ export const homepageFaqs: HomepageFaq[] = [
   },
   {
     q: 'Do you store the videos I download?',
-    a: 'No. The tool fetches media on demand and streams it directly to your device. Nothing is stored on our servers and no account is needed.',
+    a: 'No. The tool fetches media on demand and streams it directly to your device. Downloaded files are not stored on our servers and no account is needed. Like most websites we use analytics to count visits — see the Privacy Policy for exactly what is measured.',
   },
   {
     q: 'Is downloading TikTok, Twitter/X, Instagram, Facebook or YouTube videos legal?',

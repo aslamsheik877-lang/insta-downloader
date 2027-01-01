@@ -30,7 +30,7 @@ const CAPABILITIES = [
 
 const FACTS = [
   'Free, with no account, sign-up, install or download limit.',
-  'Runs in the browser; nothing is stored server-side after a download completes.',
+  'Downloaded files are not stored server-side after a download completes; analytics measure visits (see Privacy Policy).',
   'Paste a post URL on the homepage, or use the dedicated page for a platform.',
   'Accepts several links at once — each resolves independently.',
 ] as const
