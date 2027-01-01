@@ -5,7 +5,7 @@ import type { PageCopy } from '@/lib/pageCopy'
  * 2 + 2 + 1 and leave one stranded on its own line (Nafis, 14 Nov). The two
  * dev links stay at half a row, the three apps take a third each, so the rows
  * read 2 + 3. A third of a phone row is about 100 px, too narrow for the icon
- * plus "Masareef", and the apps icon is the same on all three, so it hides
+ * plus "AppOne", and the apps icon is the same on all three, so it hides
  * below `sm`. From `sm` up every card sizes to its content.
  *
  * The padding is only the least room beside a centred label. It counts towards

@@ -8,7 +8,7 @@ import {
   type EventTiming,
 } from './slowInteractions'
 
-const ORIGIN = 'https://www.socialdownloader.space'
+const ORIGIN = 'https://insta-downloader-wheat.vercel.app'
 
 // The field shape on 17 Nov: 1,996 ms in handlers, 4 ms of paint, no element.
 const tap: EventTiming = {

@@ -36,7 +36,7 @@ export const BOT_COPY: Record<Locale, BotCopy> = {
   en: {
     name: 'Video Downloader: TikTok, Instagram, YouTube, X',
     shortDescription: 'Send a TikTok, Instagram, YouTube, X or Facebook link, get the video. Free, no sign-up, no watermark.',
-    description: `Free video downloader for Telegram. Send a link from ${PLATFORMS} or any public video page, and get the video back with a download button.\n\nNo sign-up, no app, no watermark on TikTok. Reels, Shorts, tweets and Threads posts work too.\n\nPublic posts only. Prefer the browser? socialdownloader.space`,
+    description: `Free video downloader for Telegram. Send a link from ${PLATFORMS} or any public video page, and get the video back with a download button.\n\nNo sign-up, no app, no watermark on TikTok. Reels, Shorts, tweets and Threads posts work too.\n\nPublic posts only. Prefer the browser? insta-downloader-wheat.vercel.app`,
     commands: { start: 'How to download a video', help: 'Which links work' },
     greeting: (site) =>
       `Send me a link — TikTok, Instagram, YouTube, X, Facebook, Reddit, Pinterest, Threads or any video page — and I answer with a download button.\n\nPublic posts only. In the browser: ${site}`,
@@ -49,7 +49,7 @@ export const BOT_COPY: Record<Locale, BotCopy> = {
   es: {
     name: 'Descargar Videos: TikTok, Instagram, YouTube, X',
     shortDescription: 'Envía un enlace de TikTok, Instagram, YouTube, X o Facebook y recibe el video. Gratis, sin registro.',
-    description: `Descargador de videos gratis en Telegram. Envía un enlace de ${PLATFORMS} o de cualquier página de video pública y recibe el video con un botón de descarga.\n\nSin registro, sin app, TikTok sin marca de agua. También Reels, Shorts, tuits y Threads.\n\nSolo publicaciones públicas. ¿Prefieres el navegador? socialdownloader.space`,
+    description: `Descargador de videos gratis en Telegram. Envía un enlace de ${PLATFORMS} o de cualquier página de video pública y recibe el video con un botón de descarga.\n\nSin registro, sin app, TikTok sin marca de agua. También Reels, Shorts, tuits y Threads.\n\nSolo publicaciones públicas. ¿Prefieres el navegador? insta-downloader-wheat.vercel.app`,
     commands: { start: 'Cómo descargar un video', help: 'Qué enlaces funcionan' },
     greeting: (site) =>
       `Envíame un enlace — TikTok, Instagram, YouTube, X, Facebook, Reddit, Pinterest, Threads o cualquier página de video — y te respondo con un botón de descarga.\n\nSolo publicaciones públicas. En el navegador: ${site}`,
@@ -62,7 +62,7 @@ export const BOT_COPY: Record<Locale, BotCopy> = {
   pt: {
     name: 'Baixar Vídeos: TikTok, Instagram, YouTube, X',
     shortDescription: 'Mande um link do TikTok, Instagram, YouTube, X ou Facebook e receba o vídeo. Grátis, sem cadastro.',
-    description: `Baixador de vídeos grátis no Telegram. Mande um link do ${PLATFORMS} ou de qualquer página de vídeo pública e receba o vídeo com um botão de download.\n\nSem cadastro, sem app, TikTok sem marca d'água. Reels, Shorts, tweets e Threads também.\n\nSó posts públicos. Prefere o navegador? socialdownloader.space`,
+    description: `Baixador de vídeos grátis no Telegram. Mande um link do ${PLATFORMS} ou de qualquer página de vídeo pública e receba o vídeo com um botão de download.\n\nSem cadastro, sem app, TikTok sem marca d'água. Reels, Shorts, tweets e Threads também.\n\nSó posts públicos. Prefere o navegador? insta-downloader-wheat.vercel.app`,
     commands: { start: 'Como baixar um vídeo', help: 'Quais links funcionam' },
     greeting: (site) =>
       `Me mande um link — TikTok, Instagram, YouTube, X, Facebook, Reddit, Pinterest, Threads ou qualquer página de vídeo — e eu respondo com um botão de download.\n\nSó posts públicos. No navegador: ${site}`,
@@ -75,7 +75,7 @@ export const BOT_COPY: Record<Locale, BotCopy> = {
   id: {
     name: 'Download Video: TikTok, Instagram, YouTube, X',
     shortDescription: 'Kirim link TikTok, Instagram, YouTube, X atau Facebook, dapatkan videonya. Gratis, tanpa daftar.',
-    description: `Pengunduh video gratis di Telegram. Kirim link dari ${PLATFORMS} atau halaman video publik mana pun, lalu dapatkan videonya dengan tombol unduh.\n\nTanpa daftar, tanpa aplikasi, TikTok tanpa watermark. Reels, Shorts, tweet dan Threads juga bisa.\n\nHanya postingan publik. Lebih suka browser? socialdownloader.space`,
+    description: `Pengunduh video gratis di Telegram. Kirim link dari ${PLATFORMS} atau halaman video publik mana pun, lalu dapatkan videonya dengan tombol unduh.\n\nTanpa daftar, tanpa aplikasi, TikTok tanpa watermark. Reels, Shorts, tweet dan Threads juga bisa.\n\nHanya postingan publik. Lebih suka browser? insta-downloader-wheat.vercel.app`,
     commands: { start: 'Cara mengunduh video', help: 'Link apa saja yang bisa' },
     greeting: (site) =>
       `Kirim link — TikTok, Instagram, YouTube, X, Facebook, Reddit, Pinterest, Threads atau halaman video apa pun — dan saya balas dengan tombol unduh.\n\nHanya postingan publik. Lewat browser: ${site}`,
@@ -88,7 +88,7 @@ export const BOT_COPY: Record<Locale, BotCopy> = {
   ar: {
     name: 'تحميل فيديو: تيك توك، إنستغرام، يوتيوب، X',
     shortDescription: 'أرسل رابط تيك توك أو إنستغرام أو يوتيوب أو X أو فيسبوك واحصل على الفيديو. مجاناً وبدون تسجيل.',
-    description: `أداة مجانية لتحميل الفيديو على تيليجرام. أرسل رابطاً من تيك توك أو إنستغرام أو يوتيوب أو X (تويتر) أو فيسبوك أو ريديت أو بنترست أو ثريدز أو أي صفحة فيديو عامة، وسيصلك الفيديو مع زر تحميل.\n\nبدون تسجيل وبدون تطبيق، وتيك توك بدون علامة مائية. الريلز والشورتس والتغريدات أيضاً.\n\nالمنشورات العامة فقط. تفضّل المتصفح؟ socialdownloader.space`,
+    description: `أداة مجانية لتحميل الفيديو على تيليجرام. أرسل رابطاً من تيك توك أو إنستغرام أو يوتيوب أو X (تويتر) أو فيسبوك أو ريديت أو بنترست أو ثريدز أو أي صفحة فيديو عامة، وسيصلك الفيديو مع زر تحميل.\n\nبدون تسجيل وبدون تطبيق، وتيك توك بدون علامة مائية. الريلز والشورتس والتغريدات أيضاً.\n\nالمنشورات العامة فقط. تفضّل المتصفح؟ insta-downloader-wheat.vercel.app`,
     commands: { start: 'طريقة تحميل فيديو', help: 'الروابط المدعومة' },
     greeting: (site) =>
       `أرسل لي رابطاً من تيك توك أو إنستغرام أو يوتيوب أو X أو فيسبوك أو ريديت أو بنترست أو ثريدز أو أي صفحة فيديو، وسأرد عليك بزر تحميل.\n\nالمنشورات العامة فقط. من المتصفح: ${site}`,

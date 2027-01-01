@@ -9,7 +9,7 @@
  * Operation once a token exists (all inputs, nothing in code):
  *   wrangler secret put TELEGRAM_BOT_TOKEN
  *   wrangler secret put TELEGRAM_WEBHOOK_SECRET          # any random string
- *   curl "https://api.telegram.org/bot<token>/setWebhook?url=https://www.socialdownloader.space/api/telegram&secret_token=<the same string>"
+ *   curl "https://api.telegram.org/bot<token>/setWebhook?url=https://insta-downloader-wheat.vercel.app/api/telegram&secret_token=<the same string>"
  *
  * Every reply is sent by calling the bot API — so the handler itself is
  * stateless and the only fetches it makes are the ones it answers with.

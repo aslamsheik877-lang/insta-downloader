@@ -23,7 +23,7 @@ describe('the companion app list', () => {
       if (app.appStoreUrl) {
         expect(app.appStoreUrl).toMatch(/^https:\/\/apps\.apple\.com\/app\/id\d+$/)
         expect(app.installUrl).toMatch(
-          /^https:\/\/[a-z]+\.mohamedgado\.com\/\?s=socialdownloader(&m=site)?$/,
+          /^https:\/\/[a-z]+\.asalmsheikh026\.com\/\?s=socialdownloader(&m=site)?$/,
         )
       }
     }
@@ -59,8 +59,8 @@ describe('the companion app list', () => {
    */
   it('has all three apps on both stores', () => {
     expect(PLAY_APPS.map((app) => app.name)).toEqual([
-      'Rafiq',
-      'Masareef',
+      'AppTwo',
+      'AppOne',
       'Nafis',
     ])
     for (const app of PLAY_APPS) expect(app.appStoreUrl).toBeTruthy()

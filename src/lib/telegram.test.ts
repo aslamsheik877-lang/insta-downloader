@@ -54,7 +54,7 @@ function stubFetch(hook?: SendHook): ReturnType<typeof vi.fn> {
 }
 
 function update(text: string, languageCode?: string): Request {
-  return new Request('https://www.socialdownloader.space/api/telegram', {
+  return new Request('https://insta-downloader-wheat.vercel.app/api/telegram', {
     method: 'POST',
     headers: { 'content-type': 'application/json' },
     body: JSON.stringify({
@@ -87,7 +87,7 @@ describe('the telegram webhook', () => {
     process.env.TELEGRAM_BOT_TOKEN = 'token-1'
     process.env.TELEGRAM_WEBHOOK_SECRET = 'whisper'
     const response = await handleTelegram(
-      new Request('https://www.socialdownloader.space/api/telegram', {
+      new Request('https://insta-downloader-wheat.vercel.app/api/telegram', {
         method: 'POST',
         headers: {
           'content-type': 'application/json',
@@ -106,7 +106,7 @@ describe('the telegram webhook', () => {
     await handleTelegram(update('https://public.app/video/sp_a1'))
     const message = sent.find((s) => s.url.includes('/sendMessage'))
     const reply = JSON.stringify(message?.body)
-    expect(reply).toContain('https://www.socialdownloader.space/?url=https%3A%2F%2Fpublic.app%2Fvideo%2Fsp_a1')
+    expect(reply).toContain('https://insta-downloader-wheat.vercel.app/?url=https%3A%2F%2Fpublic.app%2Fvideo%2Fsp_a1')
     expect(reply).not.toContain('/api/video')
   })
 
@@ -126,7 +126,7 @@ describe('the telegram webhook', () => {
       inline_keyboard: Array<Array<{ text: string; url: string }>>
     }
     expect(markup.inline_keyboard[0][0].url).toBe(
-      'https://www.socialdownloader.space/api/video?url=' +
+      'https://insta-downloader-wheat.vercel.app/api/video?url=' +
         encodeURIComponent('https://cdn.example/kinetic.mp4'),
     )
     // The URL the user sent must survive into the reply, so the button is
@@ -176,7 +176,7 @@ describe('the telegram webhook', () => {
     await handleTelegram(update('/start', 'ar'))
     const text = String(sent.at(-1)?.body.text)
     expect(text).toContain('أرسل')
-    expect(text).toContain('socialdownloader.space')
+    expect(text).toContain('insta-downloader-wheat.vercel.app')
   })
 
   it('falls back to English for a language the site does not speak', async () => {

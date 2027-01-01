@@ -13,15 +13,15 @@ import { useSeen } from '@/lib/useSeen'
 
 /** Our own apps are translated: a sponsor's words are the sponsor's. */
 const OWN_APP_COPY: Record<string, { headline: TKey; body: TKey; cta: TKey }> = {
-  masareef: {
-    headline: 'offerMasareefHeadline',
-    body: 'offerMasareefBody',
-    cta: 'offerMasareefCta',
+  app-one: {
+    headline: 'offerAppOneHeadline',
+    body: 'offerAppOneBody',
+    cta: 'offerAppOneCta',
   },
-  rafiq: {
-    headline: 'offerRafiqHeadline',
-    body: 'offerRafiqBody',
-    cta: 'offerRafiqCta',
+  app-two: {
+    headline: 'offerAppTwoHeadline',
+    body: 'offerAppTwoBody',
+    cta: 'offerAppTwoCta',
   },
 }
 
@@ -74,7 +74,7 @@ function OfferCard({
   const locale = useLocale()
   const copy = locale !== 'en' ? OWN_APP_COPY[offer.id] : undefined
   // Untranslated copy is English on every page, or its full stop lands on the wrong
-  // side in Arabic. Not <bdi>: it reads the first word, and ours opens on "Masareef".
+  // side in Arabic. Not <bdi>: it reads the first word, and ours opens on "AppOne".
   const copyDir = copy ? undefined : 'ltr'
 
   // promo_shown: mounted for a visitor who may see it. promo_seen: at least
@@ -112,7 +112,7 @@ function OfferCard({
       {/* The label gives way first; the button drops under it only when large text leaves no room beside it. */}
       <div className='mt-auto flex flex-wrap items-center gap-3'>
         <span className='flex-1 basis-16 text-xs text-white/50'>
-          {copy ? t('offerMasareefLabel') : (offer.label ?? 'Sponsored')}
+          {copy ? t('offerAppOneLabel') : (offer.label ?? 'Sponsored')}
         </span>
         <a
           href={offerHref(offer, placement, platform)}

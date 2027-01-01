@@ -73,7 +73,7 @@ describe('Indonesian wording', () => {
   it('says Unduh and Pengunduh, never Download or downloader', () => {
     const { copy, homeFaqs, platforms: pages } = contentFor('id')
     const text = JSON.stringify([copy, homeFaqs, pages])
-      .replace(/Social Media Downloader|SocialDownloaderSpaceBot/g, '')
+      .replace(/Social Media Downloader|InstaDownload444bot/g, '')
       .replace(/[\w-]+-downloader/g, '')
     expect(text.match(/\b[Dd]ownload(er)?\b/g)).toBeNull()
   })

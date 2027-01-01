@@ -14,7 +14,7 @@ import { cn } from '@/lib/utils'
  * From `sm` up the cards size to their content and wrap naturally.
  *
  * `min-w-min`, never `min-w-0`: with large system text a card must take a line
- * of its own before it cuts its word ("Masareef" read "asare").
+ * of its own before it cuts its word ("AppOne" read "asare").
  */
 const CARD_CLASS =
   'group flex min-w-min grow flex-wrap items-center justify-center gap-2 py-2.5 sm:basis-auto sm:grow-0 sm:px-4'

@@ -97,7 +97,7 @@ describe('image proxy serving our own origin', () => {
     vi.stubGlobal('fetch', vi.fn(async () => new Response('<script>alert(1)</script>', { headers: { 'content-type': type } })))
 
   // /api/image?url=<any page> used to answer 200 text/html: anyone's markup
-  // and script, rendered on socialdownloader.space.
+  // and script, rendered on insta-downloader-wheat.vercel.app.
   it.each(['text/html; charset=utf-8', 'text/plain', 'application/javascript', 'application/xhtml+xml'])(
     'refuses a %s upstream with 415',
     async (type) => {

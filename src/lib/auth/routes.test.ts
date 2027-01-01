@@ -93,7 +93,7 @@ describe('handleAuthCallback — a sign-in that cannot be completed', () => {
   const env = { DB: {} } as unknown as WorkerEnv
 
   function callback(headers: Record<string, string> = {}): Request {
-    return new Request('https://www.socialdownloader.space/api/auth/callback?code=x&state=y', {
+    return new Request('https://insta-downloader-wheat.vercel.app/api/auth/callback?code=x&state=y', {
       headers,
     })
   }
@@ -103,7 +103,7 @@ describe('handleAuthCallback — a sign-in that cannot be completed', () => {
 
     expect(response.status).toBe(302)
     expect(response.headers.get('Location')).toBe(
-      'https://www.socialdownloader.space/account?signin=expired',
+      'https://insta-downloader-wheat.vercel.app/account?signin=expired',
     )
   })
 
@@ -137,7 +137,7 @@ describe('handleAuthCallback — a duplicate delivery of a callback that worked'
   function duplicate(): Request {
     // No state cookie: the delivery that won the race expired it. The session
     // cookie it set is on the request, which is the proof that nothing failed.
-    return new Request('https://www.socialdownloader.space/api/auth/callback?code=x&state=y', {
+    return new Request('https://insta-downloader-wheat.vercel.app/api/auth/callback?code=x&state=y', {
       headers: { Cookie: 'smd_session=raw-session-value', 'Sec-Fetch-Mode': 'navigate' },
     })
   }
@@ -148,7 +148,7 @@ describe('handleAuthCallback — a duplicate delivery of a callback that worked'
     const response = await handleAuthCallback(duplicate(), undefined, env)
 
     expect(response.status).toBe(302)
-    expect(response.headers.get('Location')).toBe('https://www.socialdownloader.space/')
+    expect(response.headers.get('Location')).toBe('https://insta-downloader-wheat.vercel.app/')
     expect(response.headers.get('Location')).not.toContain('signin=')
   })
 
@@ -170,7 +170,7 @@ describe('handleAuthCallback — a duplicate delivery of a callback that worked'
     const response = await handleAuthCallback(duplicate(), undefined, env)
 
     expect(response.headers.get('Location')).toBe(
-      'https://www.socialdownloader.space/account?signin=expired',
+      'https://insta-downloader-wheat.vercel.app/account?signin=expired',
     )
   })
 })
@@ -230,7 +230,7 @@ describe('handleAuthCallback — a sign-in after the OAuth client moved projects
   function signIn(): Request {
     const state = 'state-token'
     return new Request(
-      `https://www.socialdownloader.space/api/auth/callback?code=x&state=${state}`,
+      `https://insta-downloader-wheat.vercel.app/api/auth/callback?code=x&state=${state}`,
       {
         headers: {
           Cookie: `smd_oauth_state=${packAuthState(state, '/account')}; smd_oauth_verifier=v`,

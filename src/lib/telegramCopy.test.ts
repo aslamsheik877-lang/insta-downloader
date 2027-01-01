@@ -15,7 +15,7 @@ describe('the bot profile copy', () => {
     expect(copy.name.length).toBeLessThanOrEqual(BOT_NAME_MAX)
     expect(copy.shortDescription.length).toBeLessThanOrEqual(BOT_SHORT_DESCRIPTION_MAX)
     expect(copy.description.length).toBeLessThanOrEqual(BOT_DESCRIPTION_MAX)
-    expect(copy.description).toContain('socialdownloader.space')
+    expect(copy.description).toContain('insta-downloader-wheat.vercel.app')
   })
 
   it('maps Telegram language codes to a site locale', () => {

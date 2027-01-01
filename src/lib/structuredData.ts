@@ -29,7 +29,7 @@ const datePublished = `${siteConfig.foundingYear}-01-01`
 const dateModified = contentDay
 
 // Short name first, then the two ways people type it into a search box.
-const ALTERNATE_NAMES = [siteConfig.shortName, 'SocialDownloader', 'socialdownloader.space']
+const ALTERNATE_NAMES = [siteConfig.shortName, 'SocialDownloader', 'insta-downloader-wheat.vercel.app']
 
 const personNode = {
   '@type': 'Person',

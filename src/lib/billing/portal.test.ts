@@ -14,7 +14,7 @@ import { handlePortal } from './portal'
 const env = { DB: {} as D1Database }
 
 function portalRequest(headers: Record<string, string> = {}): Request {
-  return new Request('https://www.socialdownloader.space/api/billing/portal', { headers })
+  return new Request('https://insta-downloader-wheat.vercel.app/api/billing/portal', { headers })
 }
 
 const NAVIGATION = { 'Sec-Fetch-Mode': 'navigate' }
@@ -30,7 +30,7 @@ describe('handlePortal failures', () => {
 
     expect(response.status).toBe(302)
     expect(response.headers.get('Location')).toBe(
-      'https://www.socialdownloader.space/account?billing=none',
+      'https://insta-downloader-wheat.vercel.app/account?billing=none',
     )
   })
 
@@ -59,7 +59,7 @@ describe('handlePortal failures', () => {
 
     expect(response.status).toBe(302)
     expect(response.headers.get('Location')).toBe(
-      'https://www.socialdownloader.space/account?billing=unavailable',
+      'https://insta-downloader-wheat.vercel.app/account?billing=unavailable',
     )
   })
 })

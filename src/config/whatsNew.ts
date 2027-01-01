@@ -23,7 +23,7 @@ export const WHATS_NEW: WhatsNewItem[] = [
     date: 'Nov 16',
     title: 'A Telegram bot',
     detail:
-      'Send a link to @SocialDownloaderSpaceBot and the video comes back in the chat, in your language.',
+      'Send a link to @InstaDownload444bot and the video comes back in the chat, in your language.',
   },
   {
     date: 'Nov 16',

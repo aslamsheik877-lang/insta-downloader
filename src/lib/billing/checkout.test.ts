@@ -16,7 +16,7 @@ import { handleCheckout } from './checkout'
  */
 
 function checkoutRequest(query = '?variant=annual', withSession = false): Request {
-  return new Request(`https://www.socialdownloader.space/api/billing/checkout${query}`, {
+  return new Request(`https://insta-downloader-wheat.vercel.app/api/billing/checkout${query}`, {
     headers: withSession
       ? { Cookie: `${SESSION_COOKIE}=raw-session-value`, 'Sec-Fetch-Mode': 'navigate' }
       : { 'Sec-Fetch-Mode': 'navigate' },

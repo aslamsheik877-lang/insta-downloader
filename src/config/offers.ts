@@ -13,7 +13,7 @@ import { installLink } from '@/lib/apps'
  * it to 0 to bench an offer without deleting its config.
  *
  * Sponsor slots are unlimited. Book every paid sponsor at weight 2, post-result
- * only, with `until`: one sponsor shares the cards with Masareef, two take both
+ * only, with `until`: one sponsor shares the cards with AppOne, two take both
  * cards on every download, and three or more rotate so each gets the same share
  * (shareTie in lib/promo.ts). promo.test.ts fails on a paid weight that differs.
  *
@@ -65,29 +65,29 @@ export interface Offer {
  */
 export const OFFERS: readonly Offer[] = [
   {
-    id: 'masareef',
+    id: 'app-one',
     headline: 'Know where your money went',
-    body: 'Masareef is an offline-first, multi-currency spending tracker, from the people behind this site.',
-    cta: 'Get Masareef',
+    body: 'AppOne is an offline-first, multi-currency spending tracker, from the people behind this site.',
+    cta: 'Get AppOne',
     // The app's own short domain, tagged apart from the footer's "Our apps" link.
-    href: installLink('masareef', 'socialdownloader-promo'),
+    href: installLink('app-one', 'socialdownloader-promo'),
     weight: 1,
     platforms: 'all',
     placements: ['post-result', 'in-content'],
-    image: '/promo/masareef.png',
+    image: '/promo/app-one.png',
     label: 'Our app',
     ownApp: true,
   },
   {
-    id: 'rafiq',
+    id: 'app-two',
     headline: 'Prayer, Qur’an and adhkar in one place',
-    body: 'Rafiq is a private companion for prayer, Qur’an, adhkar and qibla, from the people behind this site.',
-    cta: 'Get Rafiq',
-    href: installLink('rafiq', 'socialdownloader', 'promo'),
+    body: 'AppTwo is a private companion for prayer, Qur’an, adhkar and qibla, from the people behind this site.',
+    cta: 'Get AppTwo',
+    href: installLink('app-two', 'socialdownloader', 'promo'),
     weight: 1,
     platforms: 'all',
     placements: ['post-result', 'in-content'],
-    image: '/promo/rafiq.png',
+    image: '/promo/app-two.png',
     label: 'Our app',
     ownApp: true,
   },

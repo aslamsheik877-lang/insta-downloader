@@ -16,7 +16,7 @@
 export const SUPPORT_TAG = 'Downloader'
 
 /** Where a request to support goes. One constant; every support button reads it. */
-export const PRO_EMAIL = 'booogado@gmail.com'
+export const PRO_EMAIL = 'asalmsheikh026@gmail.com'
 
 /** The plans, as the subject line names them. */
 export type ProPlan = 'Monthly or yearly' | 'Lifetime' | 'Any plan'

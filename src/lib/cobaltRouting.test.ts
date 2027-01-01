@@ -75,7 +75,7 @@ it('knows which hosts the public instances serve', () => {
 
   for (const url of [
     'https://example.com/watch/123',
-    'https://www.socialdownloader.space/',
+    'https://insta-downloader-wheat.vercel.app/',
     'not a url',
     'https://notyoutube.com/watch',
   ]) {

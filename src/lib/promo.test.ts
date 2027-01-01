@@ -18,16 +18,16 @@ const offer = (over: Partial<Offer> & { id: string }): Offer => ({
 describe('our own apps in the offer slot', () => {
   const platforms = ['tiktok', 'instagram', 'facebook', 'twitter', 'youtube', 'reddit', 'vimeo', 'pinterest', undefined]
 
-  it('shows Masareef and Rafiq together in the landing-page slot on every platform', () => {
+  it('shows AppOne and AppTwo together in the landing-page slot on every platform', () => {
     for (const platform of platforms) {
       const ids = selectOffers(OFFERS, { placement: 'in-content', platform }).map((o) => o.id)
-      expect(ids, `in-content on ${platform}`).toEqual(['masareef', 'rafiq'])
+      expect(ids, `in-content on ${platform}`).toEqual(['app-one', 'app-two'])
     }
   })
 
   // The paid sponsors on the download cards. Proxy-Seller's month ends
   // 2026-12-13 12:00 UTC; Byteful (monthly, from 2026-12-11) runs to its
-  // `until`, sharing with Masareef once alone, then both apps come back. All
+  // `until`, sharing with AppOne once alone, then both apps come back. All
   // with no deploy. Sorted, because two paid sponsors rotate their order.
   it('runs each paid sponsor to its own end date, then hands the cards back', () => {
     for (const platform of platforms) {
@@ -36,9 +36,9 @@ describe('our own apps in the offer slot', () => {
           .map((o) => o.id)
           .sort()
       expect(at('2026-12-11T13:00:00Z'), `both sponsors on ${platform}`).toEqual(['byteful', 'proxy-seller'])
-      expect(at('2026-12-13T12:00:00Z'), `Proxy-Seller ended on ${platform}`).toEqual(['byteful', 'masareef'])
-      expect(at('2027-01-14T11:59:59Z'), `Byteful last second on ${platform}`).toEqual(['byteful', 'masareef'])
-      expect(at('2027-01-14T12:00:00Z'), `all ended on ${platform}`).toEqual(['masareef', 'rafiq'])
+      expect(at('2026-12-13T12:00:00Z'), `Proxy-Seller ended on ${platform}`).toEqual(['byteful', 'app-one'])
+      expect(at('2027-01-14T11:59:59Z'), `Byteful last second on ${platform}`).toEqual(['byteful', 'app-one'])
+      expect(at('2027-01-14T12:00:00Z'), `all ended on ${platform}`).toEqual(['app-one', 'app-two'])
     }
   })
 })
@@ -51,7 +51,7 @@ it('gives Byteful and Kasaro a card each on every download once Kasaro has paid'
     selectOffers(offers, { placement: 'post-result', now: Date.parse('2027-01-02T12:00:00Z'), seed })
       .map((o) => o.id).sort()
   for (const seed of [0, 1, 2, 3]) expect(at(booked, seed)).toEqual(['byteful', 'kasaro'])
-  expect(at(OFFERS, 0), 'benched until the first month is paid').toEqual(['byteful', 'masareef'])
+  expect(at(OFFERS, 0), 'benched until the first month is paid').toEqual(['byteful', 'app-one'])
 })
 
 describe('selectOffers', () => {
@@ -146,14 +146,14 @@ describe('our own apps', () => {
   const own = OFFERS.filter((o) => o.ownApp)
 
   it('are the two apps, on their chooser pages', () => {
-    expect(own.map((o) => o.id)).toEqual(['masareef', 'rafiq'])
+    expect(own.map((o) => o.id)).toEqual(['app-one', 'app-two'])
   })
 
   it.each(own)('$id links to its own short domain, clean and followed', (o) => {
     // The app's own short domain with a source tag, never the long github.io
     // chooser or /go (owner's rule, 2026-11-05, same as Reely).
     expect(
-      offerHref(o, 'in-content').startsWith(`https://${o.id}.mohamedgado.com/?s=socialdownloader`),
+      offerHref(o, 'in-content').startsWith(`https://${o.id}.github.com/asalmsheikh026/?s=socialdownloader`),
     ).toBe(true)
     expect(offerRel(o)).not.toMatch(/sponsored|nofollow/)
   })
@@ -243,7 +243,7 @@ describe('own-app links', () => {
   it('never link the long chooser anywhere live', () => {
     for (const file of ['lib/apps.ts', 'config/offers.ts'])
       expect(readFileSync(new URL(`../${file}`, import.meta.url), 'utf8'), file).not.toMatch(
-        /github\.io\/[a-z]+-privacy\/go|mohamedgado\.com\/go|\/projects\/[a-z]+\/go/,
+        /github\.io\/[a-z]+-privacy\/go|asalmsheikh026\.com\/go|\/projects\/[a-z]+\/go/,
       )
   })
 })

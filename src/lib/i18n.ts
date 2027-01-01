@@ -169,13 +169,13 @@ export type TKey =
   | 'getItAsAria'
   | 'saveBoth'
   | 'iosSavedFiles'
-  | 'offerMasareefHeadline'
-  | 'offerMasareefBody'
-  | 'offerMasareefCta'
-  | 'offerMasareefLabel'
-  | 'offerRafiqHeadline'
-  | 'offerRafiqBody'
-  | 'offerRafiqCta'
+  | 'offerAppOneHeadline'
+  | 'offerAppOneBody'
+  | 'offerAppOneCta'
+  | 'offerAppOneLabel'
+  | 'offerAppTwoHeadline'
+  | 'offerAppTwoBody'
+  | 'offerAppTwoCta'
   | 'iosSaveHint'
 
 export type Dictionary = Partial<Record<TKey, string>>
@@ -310,13 +310,13 @@ const en: Record<TKey, string> = {
   getItAsAria: 'Re-download as',
   saveBoth: 'Save both — video and MP3',
   iosSavedFiles: 'Saved to Files. “Send to an app” above drops it straight into Photos or a chat.',
-  offerMasareefHeadline: 'Know where your money went',
-  offerMasareefBody: 'Masareef is an offline-first, multi-currency spending tracker, from the people behind this site.',
-  offerMasareefCta: 'Get Masareef',
-  offerMasareefLabel: 'Our app',
-  offerRafiqHeadline: 'Prayer, Qur’an and adhkar in one place',
-  offerRafiqBody: 'Rafiq is a private companion for prayer, Qur’an, adhkar and qibla, from the people behind this site.',
-  offerRafiqCta: 'Get Rafiq',
+  offerAppOneHeadline: 'Know where your money went',
+  offerAppOneBody: 'AppOne is an offline-first, multi-currency spending tracker, from the people behind this site.',
+  offerAppOneCta: 'Get AppOne',
+  offerAppOneLabel: 'Our app',
+  offerAppTwoHeadline: 'Prayer, Qur’an and adhkar in one place',
+  offerAppTwoBody: 'AppTwo is a private companion for prayer, Qur’an, adhkar and qibla, from the people behind this site.',
+  offerAppTwoCta: 'Get AppTwo',
   iosSaveHint: 'On iPhone it saves to Files. To add it to Photos, open the file, tap Share, then Save Video.',
 }
 

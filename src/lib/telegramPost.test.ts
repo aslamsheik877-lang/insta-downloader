@@ -29,7 +29,7 @@ describe("telegramPostRef", () => {
     "https://t.me/c/1234567890/55", // private chat: no public embed
     "https://t.me/+AbCdEfGh", // invite link
     "https://t.me/joinchat/AbCdEf",
-    "https://t.me/SocialDownloaderSpaceBot", // a bot, not a post
+    "https://t.me/InstaDownload444bot", // a bot, not a post
     "https://t.me/telegram", // a channel, not a post
     "https://example.com/telegram/300",
     "not a url",

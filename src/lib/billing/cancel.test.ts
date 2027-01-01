@@ -49,7 +49,7 @@ function fakeDb(user: Record<string, unknown> | null) {
 }
 
 function cancelRequest(withSession = true): Request {
-  return new Request('https://www.socialdownloader.space/api/billing/cancel', {
+  return new Request('https://insta-downloader-wheat.vercel.app/api/billing/cancel', {
     method: 'POST',
     headers: withSession ? { Cookie: `${SESSION_COOKIE}=raw-session-value` } : {},
   })

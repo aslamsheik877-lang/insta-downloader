@@ -234,7 +234,7 @@ async function fetchUpstream(url: string, headers: Record<string, string>): Prom
  * The proxy serves third-party bytes on our own origin, so only image types
  * pass (octet-stream too: some CDNs label photos that way). Anything else,
  * text/html above all, would be someone else's page and script running as
- * socialdownloader.space.
+ * insta-downloader-wheat.vercel.app.
  */
 function isImageType(contentType: string): boolean {
   const type = contentType.split(';')[0].trim().toLowerCase()

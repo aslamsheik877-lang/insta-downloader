@@ -36,7 +36,7 @@ export const PortfolioIcon = ({
 )
 
 // Our own apps, wherever they are listed. Deliberately a device rather than
-// the Play triangle: Rafiq and Masareef are on the App Store as well, so a
+// the Play triangle: AppTwo and AppOne are on the App Store as well, so a
 // Play mark beside "App Store . Google Play" is an icon arguing with its own
 // label. This replaced GooglePlayIcon, which had no call sites left.
 export const AppsIcon = ({ className = 'w-4 h-4', ...props }: IconProps) => (

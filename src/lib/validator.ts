@@ -401,7 +401,7 @@ const REDIRECT_WRAPPERS: Array<[RegExp, RegExp, string]> = [
   [/^l\.instagram\.com$/, /^\/?$/, 'u'],
   [/^(?:www\.|m\.)?youtube\.com$/, /^\/redirect$/, 'q'],
   // Our own link with a post in it, as the Telegram bot sends and the address bar shows.
-  [/^(?:www\.)?socialdownloader\.space$/, /^\//, 'url'],
+  [/^(?:www\.)?insta-downloader-wheat\\.vercel\\.app$/, /^\//, 'url'],
   // The page Reddit opens around a picture: its address is what people copy.
   [/^(?:www\.)?reddit\.com$/, /^\/media\/?$/, 'url'],
 ]

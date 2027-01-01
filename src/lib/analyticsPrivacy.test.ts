@@ -4,8 +4,8 @@ import { contentLink, linkHost, linkShape, scrubEvent, scrubText, scrubUrl } fro
 describe('scrubUrl', () => {
   it('drops the share-target link and keeps the path', () => {
     expect(
-      scrubUrl('https://www.socialdownloader.space/?url=https%3A%2F%2Fa.com%2Fp%2F1'),
-    ).toBe('https://www.socialdownloader.space/')
+      scrubUrl('https://insta-downloader-wheat.vercel.app/?url=https%3A%2F%2Fa.com%2Fp%2F1'),
+    ).toBe('https://insta-downloader-wheat.vercel.app/')
   })
 
   it('keeps campaign tags, and only those', () => {

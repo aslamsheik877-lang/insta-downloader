@@ -172,7 +172,7 @@ function otherAdvice(u: URL): LinkAdvice | null {
   const [first, second] = segments(u.pathname)
 
   // 27 people in the 45 days to 2026-12-27, each handed our own share image as the result.
-  if (isHostOf(h, 'socialdownloader.space')) {
+  if (isHostOf(h, 'insta-downloader-wheat.vercel.app')) {
     return {
       kind: 'home',
       title: dn('That is the site itself, not a post'),

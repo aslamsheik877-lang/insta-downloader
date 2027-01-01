@@ -12,7 +12,7 @@ export const siteConfig = {
   description:
     'Free online downloader for TikTok, Instagram, Facebook, YouTube & more. Save HD videos, Reels, Shorts, MP3 audio. No signup, no limits.',
   url: siteUrl,
-  ogImage: `${siteUrl}/opengraph-image`,
+  ogImage: `${siteUrl}/opengraph-image.png`,
   ogImageAlt:
     'InstaDownloader — Free HD video downloader for TikTok, Instagram, Facebook, YouTube. No login required.',
   locale: 'en_US',
@@ -29,7 +29,7 @@ export const siteConfig = {
     github: 'https://github.com/asalmsheikh026',
     portfolio: '',
     reely: '',
-    telegram: '',
+    telegram: 'https://t.me/InstaDownload444bot',
   },
   twitterTag: '',
   keywords: [

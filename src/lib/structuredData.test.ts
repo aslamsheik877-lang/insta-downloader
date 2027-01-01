@@ -75,7 +75,7 @@ describe('brand entity', () => {
     const { sameAs } = node('Organization')
     expect(sameAs).toEqual([
       'https://github.com/Vette1123/social-media-downloader',
-      'https://t.me/SocialDownloaderSpaceBot',
+      'https://t.me/InstaDownload444bot',
     ])
     expect(sameAs.join(' ')).not.toContain('twitter.com')
   })
@@ -85,7 +85,7 @@ describe('brand entity', () => {
   })
 
   it('WebSite and Organization are also known as the bare domain, short name first', () => {
-    const expected = ['Social Downloader', 'SocialDownloader', 'socialdownloader.space']
+    const expected = ['Social Downloader', 'SocialDownloader', 'insta-downloader-wheat.vercel.app']
     expect(node('Organization').alternateName).toEqual(expected)
     expect(node('WebSite').alternateName).toEqual(expected)
   })
@@ -118,13 +118,13 @@ describe('primaryImageOfPage', () => {
 
   it('names each page its own share image, not the home one', () => {
     expect(pageNode(platformStructuredData('tiktok-downloader', 'ar'))?.primaryImageOfPage).toBe(
-      'https://www.socialdownloader.space/ar/tiktok-downloader/opengraph-image',
+      'https://insta-downloader-wheat.vercel.app/ar/tiktok-downloader/opengraph-image',
     )
     expect(pageNode(homepageStructuredData('es'))?.primaryImageOfPage).toBe(
-      'https://www.socialdownloader.space/es/opengraph-image',
+      'https://insta-downloader-wheat.vercel.app/es/opengraph-image',
     )
     expect(pageNode(homepageStructuredData('en'))?.primaryImageOfPage).toBe(
-      'https://www.socialdownloader.space/opengraph-image',
+      'https://insta-downloader-wheat.vercel.app/opengraph-image',
     )
   })
 })

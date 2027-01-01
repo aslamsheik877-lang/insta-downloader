@@ -4,7 +4,7 @@ import { cn } from '@/lib/utils'
 type IconProps = { className?: string }
 
 /** Every launcher icon `pnpm apps:icons` writes to public/apps/. */
-export const APP_ICON_SLUGS = ['rafiq', 'masareef', 'nafis', 'reely'] as const
+export const APP_ICON_SLUGS = ['app-two', 'app-one', 'nafis', 'reely'] as const
 
 /**
  * An app's real launcher icon (public/apps/<slug>.webp) as an `Icon`-shaped
@@ -18,7 +18,7 @@ export const APP_ICON_SLUGS = ['rafiq', 'masareef', 'nafis', 'reely'] as const
  * as an SEO issue and image search reads it.
  * One component per slug, built once, so a re-render never remounts it.
  */
-/** "masareef" -> "Masareef app icon": each slug is the app's name. */
+/** "app-one" -> "AppOne app icon": each slug is the app's name. */
 export function appIconAlt(slug: string): string {
   return `${slug.charAt(0).toUpperCase()}${slug.slice(1)} app icon`
 }

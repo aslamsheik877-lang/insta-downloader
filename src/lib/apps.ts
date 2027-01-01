@@ -3,7 +3,7 @@
 //
 // This list was Play-only by construction: one `playStoreUrl` per app, derived
 // from the Android package, and an `openOnPlayStore` that sent everyone there.
-// Rafiq and Masareef shipped on the App Store on 2026-09-04, so from that day
+// AppTwo and AppOne shipped on the App Store on 2026-09-04, so from that day
 // every iPhone visitor tapping either name landed on a listing they cannot
 // install from. An app on both stores now carries `appStoreUrl` and
 // `installUrl`, and it is `installUrl` — the chooser the apps themselves link
@@ -39,19 +39,19 @@ export type PlayApp = {
  * The app's own short domain, tagged with where the reader came from (`s`
  * reaches the app's dashboard as utm_source). It lands on the same store
  * chooser the long github.io link did, and it is the only install link a
- * reader should ever see (owner's rule, 2026-11-05). Rafiq's tracking also
+ * reader should ever see (owner's rule, 2026-11-05). AppTwo's tracking also
  * reads a medium. Ported from Reely's lib/apps.ts.
  */
 export function installLink(slug: string, source: string, medium = 'site'): string {
-  const m = slug === 'rafiq' ? `&m=${medium}` : ''
-  return `https://${slug}.mohamedgado.com/?s=${source}${m}`
+  const m = slug === 'app-two' ? `&m=${medium}` : ''
+  return `https://${slug}.github.com/asalmsheikh026/?s=${source}${m}`
 }
 
 const playApp = (
   name: string,
   tagline: string,
   androidPackage: string,
-  /** App Store numeric id and the app's subdomain on mohamedgado.com, for apps on both stores. */
+  /** App Store numeric id and the app's subdomain on github.com/asalmsheikh026, for apps on both stores. */
   apple?: { id: string; slug: string },
 ): PlayApp => {
   const app: PlayApp = {
@@ -71,21 +71,21 @@ const playApp = (
 
 export const PLAY_APPS: readonly PlayApp[] = [
   playApp(
-    'Rafiq',
+    'AppTwo',
     dn('A private Islamic companion: prayer, Qur’an, adhkar, qibla'),
-    'com.mohamedgado.rafiq',
-    { id: '6806678979', slug: 'rafiq' },
+    'com.asalmsheikh.app-two',
+    { id: '6806678979', slug: 'app-two' },
   ),
   playApp(
-    'Masareef',
+    'AppOne',
     dn('An offline-first, multi-currency spending tracker'),
-    'com.mohamedgado.masareef',
-    { id: '6806735875', slug: 'masareef' },
+    'com.asalmsheikh.app-one',
+    { id: '6806735875', slug: 'app-one' },
   ),
   playApp(
     'Nafis',
     dn('A local-price tracker for gold, currencies and more'),
-    'com.mohamedgado.nafis',
+    'com.asalmsheikh.nafis',
     { id: '6807595780', slug: 'nafis' },
   ),
 ]

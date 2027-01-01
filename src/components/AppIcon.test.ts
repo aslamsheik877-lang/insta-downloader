@@ -20,7 +20,7 @@ describe('app icons', () => {
   // SEO issue. The icon names its app for crawlers and image search, and stays
   // aria-hidden so a screen reader doesn't read the printed name twice.
   it('names the app in its alt text', () => {
-    expect(appIconAlt('masareef')).toBe('Masareef app icon')
+    expect(appIconAlt('app-one')).toBe('AppOne app icon')
     for (const slug of APP_ICON_SLUGS) expect(appIconAlt(slug)).toMatch(/^[A-Z][a-z]+ app icon$/)
   })
 })
