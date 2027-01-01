@@ -3,7 +3,6 @@ import './globals.css'
 import { siteConfig } from '@/config/site'
 import { proFlagScript } from '@/lib/proFlag'
 import { recentReserveScript } from '@/lib/recentReserve'
-import { pageCopy } from '@/lib/pageCopy'
 import { versionedIcon } from '@/lib/appIcon'
 import { globalStructuredData, jsonLdText } from '@/lib/structuredData'
 import { SPLASH_DEVICES, splashMedia, splashPath } from '@/lib/splashDevices'
@@ -12,12 +11,8 @@ import { AnalyticsContext } from '@/components/AnalyticsProvider'
 import { DocumentLocale, EnglishRouteOnly } from '@/components/RouteLocale'
 import { HomeControl } from '@/components/HomeControl'
 
-// The English home page's title and description: the same `pageCopy.home`
-// the four translated homes read. This used to be its own literal here, so
-// the 2026-11-10 title change (the query with the impressions) reached every
-// home page except the English one, which takes 95% of them.
-const title = pageCopy.home.metaTitle
-const description = pageCopy.home.metaDescription
+const title = `${siteConfig.name} — ${siteConfig.tagline}`
+const description = siteConfig.description
 
 // Runs synchronously in <head>, before paint. Flags low-power devices and writes
 // a .low-power class to <html> so CSS can swap to the cheap variant with no
@@ -170,9 +165,6 @@ export const metadata: Metadata = {
       media: splashMedia(device),
     })),
   },
-  verification: {
-    google: 'aha64Aa3HDSFKw-xDlfpIGcBkGRU4lRV9xU-qR2SPwc',
-  },
   other: {
     'msapplication-TileColor': '#08080a',
   },
@@ -186,20 +178,6 @@ export default function RootLayout({
   return (
     <html lang='en' dir='ltr'>
       <head>
-        {/* Icons, manifest, tile colour and Google verification are all declared
-            in `metadata` above — Next renders them into <head> itself. Nothing
-            static belongs here; only the two inline scripts, which have no
-            Metadata equivalent, and the Impact tag below. */}
-        {/* Impact publisher verification. Deliberately NOT in `metadata.other`:
-            that renders `content=`, and Impact reads the non-standard `value=`
-            attribute this tag is specified with. Inert — no script, no request. */}
-        {/* Spread, because React's JSX types reject `value` on <meta> — but the
-            DOM keeps unknown attributes, so the tag ships exactly as Impact
-            specified it. */}
-        <meta
-          name='impact-site-verification'
-          {...{ value: '6048f587-d18b-4e66-a399-27aa77470438' }}
-        />
 
         {/* Capability-based rendering: set before first paint so low-power devices
             get the cheap variant with no FOUC. No false positives — flagships and

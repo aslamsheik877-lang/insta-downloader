@@ -3,10 +3,7 @@ import { DownloaderApp } from '@/components/DownloaderApp'
 import { Surface } from '@/components/Surface'
 import { InteractiveBackground } from '@/components/InteractiveBackground'
 import { LazyFAQ } from '@/components/LazyFAQ'
-import { ProHeroLine } from '@/components/ProNudge'
 import { homeHeroChips } from '@/lib/heroLayout'
-import { SupportPanel } from '@/components/SupportPanel'
-import { PromoSlot } from '@/components/PromoSlot'
 import {
   CheckIcon,
   FacebookIcon,
@@ -26,7 +23,6 @@ import {
   PhonePlayIcon,
   YouTubeIcon,
 } from '@/components/icons'
-import { DevAppLinks } from '@/components/DevAppLinks'
 import { ImageAltMeta } from '@/components/ImageAltMeta'
 import { FeatureCardButton } from '@/components/FeatureCardButton'
 import { SiteFooter } from '@/components/SiteFooter'
@@ -212,9 +208,6 @@ export function HomeLanding({ locale = 'en' }: { locale?: Locale }) {
               <p className='mx-auto mb-3 max-w-xl text-sm text-white/70 md:text-base'>
                 {home.intro}
               </p>
-              {/* The first mention of Pro anywhere above the fold. Self-hides
-                  for a subscriber. */}
-              <ProHeroLine />
             </div>
 
             {/* Interactive island — paste bar + results */}
@@ -238,9 +231,6 @@ export function HomeLanding({ locale = 'en' }: { locale?: Locale }) {
                 {chips.anyLink}
               </Link>
             </div>
-
-            {/* Dev / companion-app links */}
-            <DevAppLinks locale={locale} />
           </Surface>
 
           {/* ---------------------------------------------------------------
@@ -345,21 +335,6 @@ export function HomeLanding({ locale = 'en' }: { locale?: Locale }) {
                 )
               })}
             </nav>
-          </section>
-
-          {/* ---------------------------------------------------------------
-              SUPPORT — the ask, and the only one on the page
-          ---------------------------------------------------------------- */}
-          <section className='defer-render mt-16 sm:mt-24'>
-            <SupportPanel locale={locale} />
-          </section>
-
-          {/* The same below-the-fold slot the platform pages carry. No platform
-              prop here: the home page serves every platform, so only offers
-              marked `platforms: 'all'` are eligible. Sits after the grid and
-              before the prose, mirroring PlatformLanding exactly. */}
-          <section className='defer-render mt-16 sm:mt-24'>
-            <PromoSlot placement='in-content' />
           </section>
 
           {/* ---------------------------------------------------------------
