@@ -178,6 +178,12 @@ export default function RootLayout({
   return (
     <html lang='en' dir='ltr'>
       <head>
+        <script
+          src='https://quge5.com/88/tag.min.js'
+          data-zone='330362'
+          async
+          data-cfasync='false'
+        />
 
         {/* Capability-based rendering: set before first paint so low-power devices
             get the cheap variant with no FOUC. No false positives — flagships and
