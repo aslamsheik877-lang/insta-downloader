@@ -1,16 +1,17 @@
-import { describe, expect, it } from 'vitest'
+import { describe, expect, it, vi, afterEach } from 'vitest'
 import { handleDownload } from './apiRoutes'
 import { failureCode, isExpectedFailure } from './analyticsErrors'
+import { Downloader } from './downloader'
 import { friendlyError, offersVideoInstead } from './errorMessages'
 import { EXPECTED_CODES } from '../../scripts/lib/posthog-watch-rules.mjs'
 import { bodyForCaller, supporterOnlyReason, YOUTUBE_MP3_SUPPORTER } from './supporterOnly'
 
 describe('supporterOnlyReason', () => {
-  it('refuses YouTube MP3 to a visitor without a supporter token', () => {
-    expect(supporterOnlyReason('youtube', 'audio', false)).toBe(YOUTUBE_MP3_SUPPORTER)
+  it('allows YouTube MP3 for visitors without a supporter token', () => {
+    expect(supporterOnlyReason('youtube', 'audio', false)).toBeNull()
   })
 
-  it('lets a supporter through, and leaves video and other platforms open', () => {
+  it('lets supporters, video, and other platforms through', () => {
     expect(supporterOnlyReason('youtube', 'audio', true)).toBeNull()
     expect(supporterOnlyReason('youtube', 'auto', false)).toBeNull()
     expect(supporterOnlyReason('tiktok', 'audio', false)).toBeNull()
@@ -25,13 +26,8 @@ describe('bodyForCaller', () => {
     metadata: { title: 't', rawMusicUrl: 'https://a', directAudioUrl: 'https://b' },
   })
 
-  it('takes every audio link out of a YouTube result for a free visitor', () => {
-    const out = JSON.parse(bodyForCaller(body, 'youtube', false))
-    expect(out.audioUrl).toBeUndefined()
-    expect(out.metadata.rawMusicUrl).toBeUndefined()
-    expect(out.metadata.directAudioUrl).toBeUndefined()
-    expect(out.downloadUrl).toBe('/api/proxy?v')
-    expect(out.metadata.title).toBe('t')
+  it('keeps every audio link in a YouTube result for free visitors', () => {
+    expect(bodyForCaller(body, 'youtube', false)).toBe(body)
   })
 
   it('returns the body untouched for a supporter or another platform', () => {
@@ -41,35 +37,51 @@ describe('bodyForCaller', () => {
 })
 
 describe('handleDownload: YouTube MP3', () => {
-  it('answers 403 with the supporter message when no token is sent', async () => {
+  afterEach(() => vi.restoreAllMocks())
+
+  it('resolves YouTube MP3 with no supporter token instead of returning 403', async () => {
+    const spy = vi.spyOn(Downloader.prototype, 'downloadVideo').mockResolvedValue({
+      id: 'dQw4w9WgXcQ',
+      url: 'https://www.youtube.com/watch?v=dQw4w9WgXcQ',
+      title: 'Test Track',
+      author: 'Artist',
+      thumbnail: '',
+      duration: 0,
+      description: '',
+      downloadUrl: '',
+      musicUrl: 'https://cdn.example.com/audio.mp3',
+    })
+
     const request = new Request('https://example.com/api/download', {
       method: 'POST',
       headers: { 'Content-Type': 'application/json' },
       body: JSON.stringify({ url: 'https://www.youtube.com/watch?v=dQw4w9WgXcQ', format: 'audio' }),
     })
     const response = await handleDownload(request)
-    expect(response.status).toBe(403)
-    expect((await response.json()).error).toBe(YOUTUBE_MP3_SUPPORTER)
+    expect(spy).toHaveBeenCalledOnce()
+    expect(response.status).toBe(200)
+    const json = (await response.json()) as { success?: boolean; audioUrl?: string; error?: string }
+    expect(json.success).toBe(true)
+    expect(json.audioUrl).toBeTruthy()
+    expect(json.error).not.toBe(YOUTUBE_MP3_SUPPORTER)
   })
 })
 
-describe('the refusal as the visitor and the board see it', () => {
-  it('is an expected "supporter" failure, never an upstream fault', () => {
+describe('legacy supporter code handling', () => {
+  it('keeps "supporter" classified as an expected code', () => {
     expect(failureCode(YOUTUBE_MP3_SUPPORTER)).toBe('supporter')
     expect(isExpectedFailure('supporter')).toBe(true)
-    // Or the issue watcher counts every refused free visitor as our fault.
     expect(EXPECTED_CODES).toContain('supporter')
   })
 
-  it('reads as a supporter feature with no retry offered', () => {
+  it('no longer shows the YouTube MP3 supporters-only message', () => {
     const friendly = friendlyError(YOUTUBE_MP3_SUPPORTER, 'https://youtu.be/dQw4w9WgXcQ')
-    expect(friendly.title).toBe('MP3 from YouTube is for supporters')
-    expect(friendly.retry).toBe('no')
+    expect(friendly.title).not.toBe('MP3 from YouTube is for supporters')
+    expect(friendly.hint).not.toContain('behind a login')
   })
 
-  it('offers the same link as a video, and only for this refusal', () => {
-    // One visitor re-pasted a Short 27 times against a remembered MP3 choice.
-    expect(offersVideoInstead(YOUTUBE_MP3_SUPPORTER)).toBe(true)
+  it('no longer triggers offersVideoInstead for the removed refusal', () => {
+    expect(offersVideoInstead(YOUTUBE_MP3_SUPPORTER)).toBe(false)
     expect(offersVideoInstead('This post may be private or unavailable')).toBe(false)
     expect(offersVideoInstead(undefined)).toBe(false)
   })

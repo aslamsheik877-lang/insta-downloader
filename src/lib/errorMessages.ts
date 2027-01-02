@@ -41,7 +41,6 @@ const NETWORK =
 // Our own daily limit (resolveAnswer.ts), which no wait short of midnight UTC gets past.
 const DAILY_LIMIT = /used up its requests for today/i
 const STORY = /story|stories|highlight/i
-const SUPPORTER = /supporter feature/i
 const TELEGRAM_ONLY = /telegram does not show this post's media outside the app/i
 const TELEGRAM_TOO_BIG = /telegram video is too big/i
 const NO_MEDIA = /has no video or image (to download|of its own)/i
@@ -71,13 +70,11 @@ export interface ErrorContext {
 }
 
 /**
- * Whether the failure is the MP3 supporter refusal, which the same link as a
- * video always gets past. The banner then offers that switch in one tap: one
- * visitor re-pasted a Short 27 times in two days against a remembered MP3
- * choice (PostHog, 26-27 Nov).
+ * Previously returned true for the YouTube MP3 supporter refusal so the banner
+ * offered video instead. MP3 from YouTube is no longer supporter-gated.
  */
-export function offersVideoInstead(raw: string | undefined): boolean {
-  return SUPPORTER.test(raw ?? '')
+export function offersVideoInstead(_raw: string | undefined): boolean {
+  return false
 }
 
 /**
@@ -115,15 +112,6 @@ export function friendlyError(
   // The link itself says what it is, so nothing the text guesses can be better.
   const advice = url ? linkAdvice(url) : null
   if (advice) return { title: advice.title, hint: advice.hint, retry: 'no' }
-
-  // Before PRIVATE and friends: a refusal by design, not a fault in the post.
-  if (SUPPORTER.test(text)) {
-    return {
-      title: 'MP3 from YouTube is for supporters',
-      hint: 'YouTube now hides its audio behind a login. Saving the video stays free; supporters can pick MP3 (Support, at the top of the page).',
-      retry: 'no',
-    }
-  }
 
   if (looksInstagramStory || (STORY.test(text) && PRIVATE.test(text))) {
     return {

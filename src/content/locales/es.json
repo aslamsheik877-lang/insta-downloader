@@ -371,7 +371,7 @@
         "Descarga reels, videos y fotos de Instagram",
         "Descarga videos y Shorts de YouTube en HD",
         "Descarga videos, clips de Watch y reels de Facebook en HD",
-        "Extrae audio MP3 de videos de TikTok y Facebook (YouTube para quienes apoyan)",
+        "Extrae audio MP3 de videos de TikTok, Facebook y YouTube",
         "Descarga presentaciones de TikTok (carruseles de fotos) con su música original",
         "Descarga carruseles de fotos de Instagram: cada imagen por separado o en un ZIP",
         "Previsualiza el video, el audio y las imágenes antes de descargar",
@@ -405,7 +405,7 @@
     },
     {
       "q": "¿Puedo descargar videos y Shorts de YouTube?",
-      "a": "Sí. Pega cualquier enlace youtube.com/watch?v=…, youtu.be/… o /shorts/… y la herramienta resuelve el flujo para que lo previsualices, o descargues el MP4 en HD. El MP3 de YouTube es para quienes apoyan, porque YouTube ahora oculta su audio tras un inicio de sesión. Los videos con restricción de edad, privados o solo para miembros no son compatibles."
+      "a": "Sí. Pega cualquier enlace youtube.com/watch?v=…, youtu.be/… o /shorts/… y la herramienta resuelve el flujo para que lo previsualices, descargues el MP4 en HD o extraigas el audio MP3 gratis y sin cuenta. Los videos con restricción de edad, privados o solo para miembros no son compatibles."
     },
     {
       "q": "¿Admite videos y reels de Facebook?",
@@ -429,7 +429,7 @@
     },
     {
       "q": "¿Puedo descargar el audio además del video, y en qué formatos?",
-      "a": "Sí. De una publicación en redes sociales puedes guardar el video como MP4 en HD (normalmente 1080p cuando la fuente lo permite), o solo su audio como MP3: cambia el formato junto a la caja de pegado a MP3 y luego pega el enlace. El MP3 de YouTube es una función para quienes apoyan el proyecto, porque YouTube mantiene su audio tras un inicio de sesión. Las imágenes de carruseles se guardan como JPG o PNG, una a una o en un archivo ZIP."
+      "a": "Sí. De una publicación en redes sociales puedes guardar el video como MP4 en HD (normalmente 1080p cuando la fuente lo permite), o solo su audio como MP3: cambia el formato junto a la caja de pegado a MP3 y luego pega el enlace. Las imágenes de carruseles se guardan como JPG o PNG, una a una o en un archivo ZIP."
     },
     {
       "q": "¿Guardan los videos que descargo?",
@@ -771,7 +771,7 @@
         },
         {
           "title": "🎵 Extracción de audio MP3",
-          "body": "Saca solo la banda sonora como un MP3 limpio, para música, clases y podcasts. En YouTube es para quienes apoyan, porque ahora oculta su audio tras un inicio de sesión."
+          "body": "Saca solo la banda sonora como un MP3 limpio, para música, clases y podcasts. Gratis y sin cuenta."
         },
         {
           "title": "⚡ Listo para Shorts",
@@ -797,7 +797,7 @@
         },
         {
           "q": "¿Cómo descargo un Short de YouTube como MP3 o audio?",
-          "a": "Pega el enlace del Short y cambia el formato a MP3. El MP3 de YouTube es una función para quienes apoyan el proyecto, porque YouTube mantiene su audio tras un inicio de sesión. Guardar el Short como vídeo sigue siendo gratis."
+          "a": "Pega el enlace del Short y cambia el formato a MP3. Tanto el audio MP3 como el vídeo MP4 son gratis y sin cuenta."
         },
         {
           "q": "¿Qué enlaces de YouTube funcionan?",

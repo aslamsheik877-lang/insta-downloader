@@ -25,11 +25,10 @@
 import Link from '@/components/IntentLink'
 import { usePathname } from 'next/navigation'
 import { useLocalePath, useT } from '@/lib/i18nStore'
-import { stripLocale } from '@/lib/localeRoutes'
 import { useRef, useState } from 'react'
 import { trackFeatureUsed } from '@/lib/analytics'
 import { Avatar } from '@/components/Avatar'
-import { MailIcon, PinIcon, PinOffIcon } from '@/components/icons'
+import { PinIcon, PinOffIcon } from '@/components/icons'
 import {
   type CachedProfile,
   cachedProfile,
@@ -38,8 +37,6 @@ import {
   useAccount,
 } from '@/lib/account'
 import { useHydrated, useOnPageVisible, usePeekOnScroll } from '@/lib/clientEnv'
-import { SUPPORT_PRICES } from '@/config/support'
-import { HABIT_THRESHOLD, useProSignals } from '@/lib/proSignals'
 
 /** First name, or the local part of the address. Never the whole email: this
  *  sits over page content at 12px and a long address would push the pill wide
@@ -124,74 +121,10 @@ export function AccountControl() {
           {(live.signedIn ?? hasAccountHint()) && (
             <PinToggle pinned={pinned} onToggle={togglePinned} />
           )}
-          <ProPill live={live} cached={cached} pathname={pathname} />
           <Control live={live} cached={cached} pathname={pathname} />
         </>
       )}
     </div>
-  )
-}
-
-/**
- * The one permanent pointer at the support page.
- *
- * Two states, and the second one is the whole idea. At rest it is a quiet
- * outlined pill reading "Support" — permanently there, so there is always one
- * findable answer to "how do I chip in", and small enough not to compete with
- * the account control beside it. Once the visitor has resolved
- * `HABIT_THRESHOLD` links in a day it earns a sentence, because at that point
- * it is asking someone the site has demonstrably just helped rather than
- * begging at a stranger.
- *
- * It never appears for someone who already has the extras. The count is local
- * and never leaves the device (see proSignals).
- *
- * The expanded copy is hidden below `sm`, where this control shares a fixed
- * slot with the pin toggle and the account pill and there is genuinely no room
- * — a phone gets the quiet pill in both states rather than a wrapped header.
- */
-function ProPill({
-  live,
-  cached,
-  pathname,
-}: {
-  live: ReturnType<typeof useAccount>
-  cached: CachedProfile | null
-  pathname: string
-}) {
-  const { today } = useProSignals()
-  const t = useT()
-  const to = useLocalePath()
-
-  // Mirrors Control: a settled answer wins, the cache answers for the common
-  // page view that never called the Worker. Anyone who might be Pro is left
-  // alone — showing a subscriber a "get Pro" pill for one frame is worse than
-  // showing nobody anything.
-  const pro = live.signedIn ? live.pro : cached?.pro
-  if (pro) return null
-  // A link to the page you are reading is furniture, and on /pro it would sit
-  // directly above the donate button it points at.
-  if (stripLocale(pathname) === '/pro') return null
-
-  const earned = today >= HABIT_THRESHOLD
-
-  return (
-    // `.icon-lift` rather than an ad-hoc cyan hover: this is a chip, and the
-    // accent ring is the shared language for one (see globals.css).
-    <Link
-      href={to('/pro')}
-      data-pro-cta='account_control'
-      title={t('supportProject')}
-      className='icon-lift pointer-events-auto flex min-w-0 items-center gap-1.5 rounded-full border border-cyan-300/35 bg-cyan-400/10 py-1.5 pe-[min(0.75rem,4vw)] ps-[min(0.625rem,4vw)] text-xs font-semibold whitespace-nowrap text-cyan-200 backdrop-blur'
-    >
-      <MailIcon className='h-3.5 w-3.5 shrink-0' />
-      <span className='truncate'>{t('supportShort')}</span>
-      {earned && (
-        <span className='hidden font-medium text-cyan-100/80 sm:inline'>
-          · {t('supportEarned', { n: today, price: SUPPORT_PRICES.monthly })}
-        </span>
-      )}
-    </Link>
   )
 }
 

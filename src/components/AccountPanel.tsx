@@ -26,7 +26,7 @@ import Link from '@/components/IntentLink'
 import { Surface } from '@/components/Surface'
 import { Avatar, type AvatarIdentity } from '@/components/Avatar'
 import { ConfirmDialog } from '@/components/ConfirmDialog'
-import { CheckIcon, ChevronDownIcon, MailIcon } from '@/components/icons'
+import { CheckIcon, ChevronDownIcon } from '@/components/icons'
 import {
   type PlanState,
   cachedProfile,
@@ -287,41 +287,7 @@ export function planCopy(bucket: PlanBucket, plan: PlanState | null): PlanCopy {
 /**
  * The one thing this page can offer someone with no extras.
  *
- * There is no checkout to send them to any more. What replaced it is a link to
- * the support page and an honest description of how the extras land: by themselves
- * for the address that paid, and by a human reading an email for anything else.
- */
-function SupportLink() {
-  useDeepWords()
-  const to = useLocalePath()
-  return (
-    <div className='flex flex-col gap-2'>
-      <a href={to('/pro')} data-pro-cta='account_upgrade' className={`${ACTION_BUTTON_CLASS} w-fit items-center gap-2`}>
-        <MailIcon className='h-4 w-4' />
-        {d('Support this project')}
-      </a>
-      <p className='text-xs text-white/50'>
-        <Rich
-          text={d(
-            'Support is arranged by email for now, and the extras are granted to the address you sign in with once the payment is done. Signed in with a different address? Email {email} and give it a day.',
-          )}
-          parts={{
-            email: (
-              <a
-                className='underline underline-offset-2 hover:text-white/70'
-                href={`mailto:${siteConfig.supportEmail}?subject=${encodeURIComponent('Supporter — switch on the extras')}`}
-              >
-                {siteConfig.supportEmail}
-              </a>
-            ),
-          }}
-        />
-      </p>
-    </div>
-  )
-}
 
-/**
  * Cancelling, with the confirmation step and the two states it can fail into.
  *
  * The confirmation is the same `ConfirmDialog` that guards closing an account,
@@ -393,7 +359,7 @@ function PlanAction({ bucket, plan }: { bucket: PlanBucket; plan: PlanState | nu
   useDeepWords()
   switch (bucket) {
     case 'free':
-      return <SupportLink />
+      return null
     // Nothing to do. No card to update, no date to watch, no button that could
     // charge anything — a supporter's card is deliberately the quietest on the
     // page, because the correct state of a gift is "already done".

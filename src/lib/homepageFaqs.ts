@@ -33,7 +33,7 @@ export const homepageFaqs: HomepageFaq[] = [
   },
   {
     q: 'Can I download YouTube videos and Shorts?',
-    a: 'Yes. Paste any youtube.com/watch?v=…, youtu.be/…, or /shorts/… link and the tool resolves the stream so you can preview it, or download the MP4 in HD. MP3 from YouTube is a supporter feature, since YouTube now keeps its audio behind a login. Age-restricted, private, and members-only videos are not supported.',
+    a: 'Yes. Paste any youtube.com/watch?v=…, youtu.be/…, or /shorts/… link and the tool resolves the stream so you can preview it, download the MP4 in HD, or extract the MP3 audio — free, with no account required. Age-restricted, private, and members-only videos are not supported.',
   },
   {
     q: 'Does it support Facebook videos and reels?',
@@ -57,7 +57,7 @@ export const homepageFaqs: HomepageFaq[] = [
   },
   {
     q: 'Can I download the audio as well as the video, and in what formats?',
-    a: 'Yes. From a social media post you can save the video as MP4 in HD (typically 1080p when the source supports it), or only its audio as MP3: switch the format next to the paste box to MP3, then paste the link. MP3 from YouTube is a supporter feature, because YouTube keeps its audio behind a login. Carousel images are saved as JPG or PNG, individually or in a ZIP archive.',
+    a: 'Yes. From a social media post you can save the video as MP4 in HD (typically 1080p when the source supports it), or only its audio as MP3: switch the format next to the paste box to MP3, then paste the link. Carousel images are saved as JPG or PNG, individually or in a ZIP archive.',
   },
   {
     q: 'Do you store the videos I download?',

@@ -371,7 +371,7 @@
         "Unduh reels, video, dan foto Instagram",
         "Unduh video dan Shorts YouTube dalam HD",
         "Unduh video, klip Watch, dan reels Facebook dalam HD",
-        "Ekstrak audio MP3 dari video TikTok dan Facebook (YouTube untuk pendukung)",
+        "Ekstrak audio MP3 dari video TikTok, Facebook, dan YouTube",
         "Unduh slideshow TikTok (carousel foto) beserta musik aslinya",
         "Unduh carousel foto Instagram — setiap gambar satu per satu atau sebagai ZIP",
         "Pratinjau video, audio, dan gambar sebelum mengunduh",
@@ -405,7 +405,7 @@
     },
     {
       "q": "Bisakah saya mengunduh video dan Shorts YouTube?",
-      "a": "Bisa. Tempel link youtube.com/watch?v=…, youtu.be/…, atau /shorts/… apa saja dan alat ini memproses streamnya agar kamu bisa melihat pratinjau, atau mengunduh MP4 dalam HD. MP3 dari YouTube khusus pendukung, karena YouTube kini menyembunyikan audionya di balik login. Video dengan batasan usia, video yang dikunci, dan video khusus anggota tidak didukung."
+      "a": "Bisa. Tempel link youtube.com/watch?v=…, youtu.be/…, atau /shorts/… apa saja dan alat ini memproses streamnya agar kamu bisa melihat pratinjau, mengunduh MP4 dalam HD, atau mengekstrak audio MP3 gratis tanpa akun. Video dengan batasan usia, video yang dikunci, dan video khusus anggota tidak didukung."
     },
     {
       "q": "Apakah mendukung video dan reels Facebook?",
@@ -429,7 +429,7 @@
     },
     {
       "q": "Bisakah saya mengunduh audionya selain videonya, dan dalam format apa?",
-      "a": "Bisa. Dari postingan media sosial, kamu bisa menyimpan videonya sebagai MP4 dalam HD (biasanya 1080p jika sumbernya mendukung), atau audionya saja sebagai MP3: ubah format di samping kotak tempel ke MP3, lalu tempel link-nya. MP3 dari YouTube adalah fitur pendukung, karena YouTube menyimpan audionya di balik login. Gambar carousel disimpan sebagai JPG atau PNG, satu per satu atau dalam arsip ZIP."
+      "a": "Bisa. Dari postingan media sosial, kamu bisa menyimpan videonya sebagai MP4 dalam HD (biasanya 1080p jika sumbernya mendukung), atau audionya saja sebagai MP3: ubah format di samping kotak tempel ke MP3, lalu tempel link-nya. Gambar carousel disimpan sebagai JPG atau PNG, satu per satu atau dalam arsip ZIP."
     },
     {
       "q": "Apakah video yang saya unduh disimpan di server kalian?",
@@ -771,7 +771,7 @@
         },
         {
           "title": "🎵 Ekstrak audio MP3",
-          "body": "Ambil soundtrack-nya saja sebagai MP3 yang bersih, untuk musik, kuliah, dan podcast. Di YouTube khusus pendukung, karena audionya kini di balik login."
+          "body": "Ambil soundtrack-nya saja sebagai MP3 yang bersih, untuk musik, kuliah, dan podcast. Gratis, tanpa perlu akun."
         },
         {
           "title": "⚡ Siap untuk Shorts",
@@ -797,7 +797,7 @@
         },
         {
           "q": "Bagaimana cara mengunduh Short YouTube sebagai MP3 atau audio?",
-          "a": "Tempel tautan Short dan ganti format ke MP3. MP3 dari YouTube adalah fitur pendukung, karena YouTube menyimpan audionya di balik login. Menyimpan Short sebagai video tetap gratis."
+          "a": "Tempel tautan Short dan ganti format ke MP3. Unduhan audio MP3 dan video MP4 sama-sama gratis, tanpa perlu akun."
         },
         {
           "q": "Tautan YouTube mana yang berfungsi?",

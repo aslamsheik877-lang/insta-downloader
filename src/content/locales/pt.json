@@ -371,7 +371,7 @@
         "Baixe reels, vídeos e fotos do Instagram",
         "Baixe vídeos e Shorts do YouTube em HD",
         "Baixe vídeos, clipes do Watch e reels do Facebook em HD",
-        "Extraia áudio MP3 de vídeos do TikTok e Facebook (YouTube para apoiadores)",
+        "Extraia áudio MP3 de vídeos do TikTok, Facebook e YouTube",
         "Baixe slideshows do TikTok (carrosséis de fotos) com a música original",
         "Baixe carrosséis de fotos do Instagram: cada imagem separada ou em um ZIP",
         "Veja a prévia de vídeo, áudio e imagens antes de baixar",
@@ -405,7 +405,7 @@
     },
     {
       "q": "Dá para baixar vídeos e Shorts do YouTube?",
-      "a": "Sim. Cole qualquer link youtube.com/watch?v=…, youtu.be/… ou /shorts/… e a ferramenta resolve o stream para você ver a prévia, ou baixar o MP4 em HD. O MP3 do YouTube é para apoiadores, porque o YouTube agora esconde o áudio atrás de um login. Vídeos com restrição de idade, privados e exclusivos para membros não são compatíveis."
+      "a": "Sim. Cole qualquer link youtube.com/watch?v=…, youtu.be/… ou /shorts/… e a ferramenta resolve o stream para você ver a prévia, baixar o MP4 em HD ou extrair o áudio MP3 grátis e sem conta. Vídeos com restrição de idade, privados e exclusivos para membros não são compatíveis."
     },
     {
       "q": "Funciona com vídeos e reels do Facebook?",
@@ -429,7 +429,7 @@
     },
     {
       "q": "Posso baixar o áudio além do vídeo, e em quais formatos?",
-      "a": "Sim. De uma publicação nas redes sociais você pode salvar o vídeo em MP4 em HD (normalmente 1080p, quando a fonte permite), ou só o áudio em MP3: mude o formato ao lado da caixa de colar para MP3 e depois cole o link. O MP3 do YouTube é um recurso para apoiadores, porque o YouTube mantém o áudio atrás de um login. As imagens de carrossel são salvas em JPG ou PNG, uma a uma ou em um arquivo ZIP."
+      "a": "Sim. De uma publicação nas redes sociais você pode salvar o vídeo em MP4 em HD (normalmente 1080p, quando a fonte permite), ou só o áudio em MP3: mude o formato ao lado da caixa de colar para MP3 e depois cole o link. As imagens de carrossel são salvas em JPG ou PNG, uma a uma ou em um arquivo ZIP."
     },
     {
       "q": "Vocês armazenam os vídeos que eu baixo?",
@@ -771,7 +771,7 @@
         },
         {
           "title": "🎵 Extração de áudio MP3",
-          "body": "Extraia só a trilha como um MP3 limpo, para música, aulas e podcasts. No YouTube é para apoiadores, porque agora o áudio fica atrás de um login."
+          "body": "Extraia só a trilha como um MP3 limpo, para música, aulas e podcasts. Grátis e sem conta."
         },
         {
           "title": "⚡ Pronto para Shorts",
@@ -797,7 +797,7 @@
         },
         {
           "q": "Como baixo um Short do YouTube em MP3 ou áudio?",
-          "a": "Cole o link do Short e mude o formato para MP3. O MP3 do YouTube é um recurso para apoiadores, porque o YouTube mantém o áudio atrás de um login. Salvar o Short como vídeo continua grátis."
+          "a": "Cole o link do Short e mude o formato para MP3. Tanto o áudio MP3 quanto o vídeo MP4 são grátis e sem conta."
         },
         {
           "q": "Quais links do YouTube funcionam?",

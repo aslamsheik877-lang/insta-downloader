@@ -471,7 +471,7 @@ export const platforms: Platform[] = [
       },
       {
         title: '🎵 MP3 audio extract',
-        body: 'Pull just the soundtrack as a clean MP3, for music, lectures and podcasts. A supporter feature on YouTube, which now keeps its audio behind a login.',
+        body: 'Pull just the soundtrack as a clean MP3, for music, lectures and podcasts. Free, with no account required.',
       },
       {
         title: '⚡ Shorts ready',
@@ -497,7 +497,7 @@ export const platforms: Platform[] = [
       },
       {
         q: 'How do I download a YouTube Short as MP3 or audio?',
-        a: 'Paste the Short link and switch the format to MP3. MP3 from YouTube is a supporter feature, because YouTube keeps its audio behind a login. Saving the Short as a video stays free.',
+        a: 'Paste the Short link and switch the format to MP3. Both MP3 audio and MP4 video downloads are free, with no account required.',
       },
       {
         q: 'Which YouTube links work?',
